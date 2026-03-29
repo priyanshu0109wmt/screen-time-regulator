@@ -1,0 +1,21 @@
+{
+  "name": "istr",
+  "version": "1.0.0",
+  "description": "Intelligent Screen Time Regulator",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "electron": "^41.1.0",
+    "electron-packager": "^17.1.2"
+  },
+  "dependencies": {
+    "active-win": "^8.2.1",
+    "chart.js": "^4.5.1"
+  }
+}

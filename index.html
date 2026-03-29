@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ISTR | Screen Time Regulator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">ISTR CONTROL CENTER</p>
+        <h1>Screen time management with a cleaner, professional dashboard.</h1>
+        <p class="hero-text">
+          Monitor active desktop apps, set healthy usage limits, and automatically close
+          distracting apps when they cross the threshold.
+        </p>
+      </div>
+
+      <div class="hero-panel">
+        <div class="stat-grid">
+          <article class="stat-card">
+            <span class="stat-label">Tracked apps</span>
+            <strong id="trackedCount">0</strong>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">Active limits</span>
+            <strong id="limitCount">0</strong>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">Blocking</span>
+            <strong id="blockingState">On</strong>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">Focused time</span>
+            <strong id="totalUsage">0 min</strong>
+          </article>
+        </div>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <section class="panel control-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="section-kicker">Controls</p>
+            <h2>Set an app limit</h2>
+          </div>
+          <span class="panel-badge">Live monitoring</span>
+        </div>
+
+        <div class="input-grid">
+          <label class="field">
+            <span>Application name</span>
+            <input type="text" id="appName" placeholder="e.g. Google Chrome">
+          </label>
+
+          <label class="field">
+            <span>Time limit</span>
+            <input type="number" id="timeLimit" min="1" placeholder="Minutes">
+          </label>
+        </div>
+
+        <div class="suggestions">
+          <span class="suggestions-label">Quick presets</span>
+          <div class="chip-row" id="appSuggestions">
+            <button type="button" class="chip" data-app="Google Chrome">Google Chrome</button>
+            <button type="button" class="chip" data-app="Brave Browser">Brave Browser</button>
+            <button type="button" class="chip" data-app="Electron">Electron</button>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button class="btn btn-primary" id="setLimitBtn" type="button">Save limit</button>
+          <button class="btn btn-secondary" id="stopBlockingBtn" type="button">Pause blocking</button>
+          <button class="btn btn-ghost" id="resetBtn" type="button">Reset data</button>
+        </div>
+
+        <div id="statusCard" class="status-card status-neutral">
+          <p class="status-label">System status</p>
+          <h3 id="status">Ready to monitor app usage.</h3>
+        </div>
+      </section>
+
+      <section class="panel overview-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="section-kicker">Analytics</p>
+            <h2>Usage dashboard</h2>
+          </div>
+          <span class="panel-badge" id="refreshState">Updates every 5s</span>
+        </div>
+
+        <div class="analytics-grid">
+          <article class="feature-card daily-report-card">
+            <div class="subsection-heading">
+              <div>
+                <p class="section-kicker">Daily report</p>
+                <h3>Today at a glance</h3>
+              </div>
+              <span class="mini-badge" id="reportLastUpdated">Updated at --:--</span>
+            </div>
+
+            <div class="report-grid">
+              <article class="summary-card emphasis-card">
+                <span>Total screen time</span>
+                <strong id="reportScreenTime">0 min</strong>
+              </article>
+              <article class="summary-card">
+                <span>Most used app</span>
+                <strong id="reportMostUsedApp">No activity yet</strong>
+              </article>
+              <article class="summary-card">
+                <span>Apps used</span>
+                <strong id="reportAppsUsed">0</strong>
+              </article>
+            </div>
+          </article>
+
+          <article class="feature-card stats-card">
+            <div class="subsection-heading">
+              <div>
+                <p class="section-kicker">Key stats</p>
+                <h3>Usage highlights</h3>
+              </div>
+            </div>
+
+            <div id="usageSummary" class="summary-strip">
+              <article class="summary-card">
+                <span>Most used app</span>
+                <strong id="topApp">No activity yet</strong>
+              </article>
+              <article class="summary-card">
+                <span>Longest session</span>
+                <strong id="topUsage">0 min</strong>
+              </article>
+            </div>
+          </article>
+        </div>
+
+        <div class="chart-grid">
+          <article class="feature-card chart-card">
+            <div class="subsection-heading">
+              <div>
+                <p class="section-kicker">Bar chart</p>
+                <h3>Usage by app</h3>
+              </div>
+            </div>
+
+            <div class="chart-panel">
+              <canvas id="usageChart"></canvas>
+            </div>
+          </article>
+
+          <article class="feature-card chart-card">
+            <div class="subsection-heading">
+              <div>
+                <p class="section-kicker">Pie chart</p>
+                <h3>Usage distribution</h3>
+              </div>
+            </div>
+
+            <div class="chart-panel pie-panel">
+              <canvas id="usagePieChart"></canvas>
+            </div>
+          </article>
+        </div>
+
+        <article class="feature-card usage-section">
+          <div class="subsection-heading">
+            <div>
+              <p class="section-kicker">Tracked apps</p>
+              <h3>Live activity feed</h3>
+            </div>
+          </div>
+
+          <div id="usage" class="usage-list"></div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
